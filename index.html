@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="International Vision University - Modern ve yenilikçi eğitim anlayışı">
+    <title>International Vision University</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/vizyon.png" alt="Vision University Logo" onerror="this.style.display='none'">
+                    <h2>VISION</h2>
+                    <span>University</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html#home" class="nav-link active" id="nav-home">Ana Sayfa</a></li>
+                    <li><a href="about.html" class="nav-link" id="nav-about">Hakkımızda</a></li>
+                    <li><a href="index.html#faculties" class="nav-link" id="nav-faculties">Fakülteler</a></li>
+                    <li><a href="index.html#research" class="nav-link" id="nav-research">Araştırma</a></li>
+                    <li><a href="news.html" class="nav-link" id="nav-news">Haberler</a></li>
+                    <li><a href="gallery.html" class="nav-link" id="nav-gallery">Galeri</a></li>
+                    <li><a href="videos.html" class="nav-link" id="nav-videos">Videolar</a></li>
+                    <li><a href="index.html#contact" class="nav-link" id="nav-contact">İletişim</a></li>
+                    <li><a href="application.html" class="nav-link btn-apply" id="nav-application">Başvuru</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="lang-switcher" id="langSwitcher">TR</button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="gradient-overlay"></div>
+        </div>
+        <img src="images/vizyon.png" alt="Vision University Logo" class="hero-logo" onerror="this.style.display='none'">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="title-line" data-i18n="hero.title1">Geleceği</span>
+                    <span class="title-line highlight" data-i18n="hero.title2">Şekillendiren</span>
+                    <span class="title-line" data-i18n="hero.title3">Eğitim</span>
+                </h1>
+                <p class="hero-subtitle" data-i18n="hero.subtitle">Uluslararası Vizyon Üniversitesi ile hayallerinizi gerçeğe dönüştürün. Modern eğitim anlayışı, deneyimli akademik kadro ve global fırsatlar.</p>
+                <div class="hero-buttons">
+                    <a href="application.html" class="btn btn-primary" data-i18n="hero.apply">Hemen Başvur</a>
+                    <a href="#about" class="btn btn-secondary" data-i18n="hero.learnMore">Daha Fazla Bilgi</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="12">0</div>
+                        <div class="stat-label" data-i18n="stats.experience">Yıllık Deneyim</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="6">0</div>
+                        <div class="stat-label" data-i18n="stats.faculties">Fakülte</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="50">0</div>
+                        <div class="stat-label" data-i18n="stats.programs">Akademik Program</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-target="1000">0</div>
+                        <div class="stat-label" data-i18n="stats.students">+ Öğrenci</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Image Carousel Section -->
+    <section class="carousel-section">
+        <div class="carousel-container">
+            <div class="carousel-wrapper">
+                <a href="application.html" class="carousel-slide active carousel-link">
+                    <div class="carousel-image" style="background-image: url('images/vizyonana1.jpg');">
+                        <div class="carousel-content">
+                            <h3 data-i18n="carousel.visionUni">Vision University</h3>
+                            <p data-i18n="carousel.visionUniDesc">Uluslararası Vizyon Üniversitesi - Hemen Başvur!</p>
+                            <div class="carousel-cta" data-i18n="carousel.applyNow">Başvuru Yap →</div>
+                        </div>
+                    </div>
+                </a>
+                <div class="carousel-slide">
+                    <div class="carousel-image" style="background-image: url('images/vizyonana2.jpg');">
+                        <div class="carousel-content">
+                            <h3 data-i18n="carousel.modernCampus">Modern Kampüs</h3>
+                            <p data-i18n="carousel.modernCampusDesc">Teknoloji ile donatılmış modern sınıflar ve laboratuvarlar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image" style="background-image: url('images/vizyonana3.jpg');">
+                        <div class="carousel-content">
+                            <h3 data-i18n="carousel.library">Kütüphane</h3>
+                            <p data-i18n="carousel.libraryDesc">Geniş kitap koleksiyonu ve dijital kaynaklara erişim</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image" style="background-image: url('images/vizyonana4.jpg');">
+                        <div class="carousel-content">
+                            <h3 data-i18n="carousel.laboratories">Laboratuvarlar</h3>
+                            <p data-i18n="carousel.laboratoriesDesc">Son teknoloji laboratuvarlar ile pratik eğitim</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image" style="background-image: url('images/vizyonana5.jpg');">
+                        <div class="carousel-content">
+                            <h3 data-i18n="carousel.studentLife">Öğrenci Yaşamı</h3>
+                            <p data-i18n="carousel.studentLifeDesc">Zengin sosyal aktiviteler ve kulüpler</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image" style="background-image: url('images/vizyonana6.jpg');">
+                        <div class="carousel-content">
+                            <h3 data-i18n="carousel.academicExcellence">Akademik Mükemmellik</h3>
+                            <p data-i18n="carousel.academicExcellenceDesc">Deneyimli akademik kadro ile kaliteli eğitim</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image" style="background-image: url('images/vizyonana8.jpg');">
+                        <div class="carousel-content">
+                            <h3 data-i18n="carousel.collaborations">Uluslararası İşbirlikleri</h3>
+                            <p data-i18n="carousel.collaborationsDesc">Dünya çapında üniversitelerle ortaklıklar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="carousel-image" style="background-image: url('images/vizyonana9.jpeg');">
+                        <div class="carousel-content">
+                            <h3 data-i18n="carousel.futureEducation">Geleceği Şekillendiren Eğitim</h3>
+                            <p data-i18n="carousel.futureEducationDesc">Öğrencilerimizi geleceğe hazırlıyoruz</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Carousel Controls -->
+            <button class="carousel-btn carousel-prev" aria-label="Önceki" data-i18n-aria-label="carousel.prev">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M15 18l-6-6 6-6"/>
+                </svg>
+            </button>
+            <button class="carousel-btn carousel-next" aria-label="Sonraki" data-i18n-aria-label="carousel.next">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 18l6-6-6-6"/>
+                </svg>
+            </button>
+            
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators">
+                <button class="indicator active" data-slide="0" aria-label="Slide 1"></button>
+                <button class="indicator" data-slide="1" aria-label="Slide 2"></button>
+                <button class="indicator" data-slide="2" aria-label="Slide 3"></button>
+                <button class="indicator" data-slide="3" aria-label="Slide 4"></button>
+                <button class="indicator" data-slide="4" aria-label="Slide 5"></button>
+                <button class="indicator" data-slide="5" aria-label="Slide 6"></button>
+                <button class="indicator" data-slide="6" aria-label="Slide 7"></button>
+                <button class="indicator" data-slide="7" aria-label="Slide 8"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access Section -->
+    <section class="quick-access">
+        <div class="container">
+            <div class="quick-access-grid">
+                <a href="https://vibis.vizyon.edu.mk" target="_blank" class="quick-access-card">
+                    <div class="quick-access-icon">💻</div>
+                    <h3 data-i18n="quickAccess.vibis">VİBİS</h3>
+                    <p data-i18n="quickAccess.vibisDesc">Öğrenci Bilgi Sistemi</p>
+                </a>
+                <a href="https://mail.vizyon.edu.mk" target="_blank" class="quick-access-card">
+                    <div class="quick-access-icon">✉️</div>
+                    <h3 data-i18n="quickAccess.visionMail">Vision Mail</h3>
+                    <p data-i18n="quickAccess.visionMailDesc">Üniversite E-Posta</p>
+                </a>
+                <a href="#academic-calendar" class="quick-access-card">
+                    <div class="quick-access-icon">📅</div>
+                    <h3 data-i18n="quickAccess.academicCalendar">Akademik Takvim</h3>
+                    <p data-i18n="quickAccess.academicCalendarDesc">Dönem ve Sınav Tarihleri</p>
+                </a>
+                <a href="#erasmus" class="quick-access-card">
+                    <div class="quick-access-icon">🌍</div>
+                    <h3 data-i18n="quickAccess.erasmus">Erasmus</h3>
+                    <p data-i18n="quickAccess.erasmusDesc">Uluslararası Programlar</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about fullscreen-section parallax-section" id="about">
+        <div class="parallax-bg"></div>
+        <div class="section-number">01</div>
+        <div class="container">
+            <div class="section-header reveal-section">
+                <span class="section-tag" data-i18n="about.tag">Hakkımızda</span>
+                <h2 class="section-title split-text" data-i18n="about.title">Vizyonumuz ve Misyonumuz</h2>
+                <p class="section-description" data-i18n="about.description">Eğitimde mükemmelliği hedefleyen, öğrencilerine global fırsatlar sunan bir üniversite</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card reveal-left">
+                    <div class="card-icon">🎯</div>
+                    <h3 data-i18n="about.mission">Misyonumuz</h3>
+                    <p data-i18n="about.missionText">Öğrencilerimize kaliteli eğitim sunarak, onları geleceğe hazırlamak ve topluma değer katan bireyler yetiştirmek.</p>
+                </div>
+                <div class="about-card reveal-scale">
+                    <div class="card-icon">👁️</div>
+                    <h3 data-i18n="about.vision">Vizyonumuz</h3>
+                    <p data-i18n="about.visionText">Bölgesinde öncü, uluslararası tanınırlığa sahip, yenilikçi ve sürdürülebilir bir üniversite olmak.</p>
+                </div>
+                <div class="about-card reveal-right">
+                    <div class="card-icon">⭐</div>
+                    <h3 data-i18n="about.values">Değerlerimiz</h3>
+                    <p data-i18n="about.valuesText">Mükemmellik, yenilikçilik, çeşitlilik, etik değerler ve toplumsal sorumluluk temel değerlerimizdir.</p>
+                </div>
+            </div>
+            <div class="about-links">
+                <a href="about.html#rector" class="about-link-card">
+                    <div class="link-icon">👨‍🎓</div>
+                    <h4 data-i18n="about.rector">Rektör</h4>
+                </a>
+                <a href="about.html#history" class="about-link-card">
+                    <div class="link-icon">📜</div>
+                    <h4 data-i18n="about.history">Tarihçe</h4>
+                </a>
+                <a href="about.html#organization" class="about-link-card">
+                    <div class="link-icon">🏛️</div>
+                    <h4 data-i18n="about.organization">Organizasyon</h4>
+                </a>
+                <a href="about.html#documents" class="about-link-card">
+                    <div class="link-icon">📄</div>
+                    <h4 data-i18n="about.documents">Önemli Belgeler</h4>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculties Section -->
+    <section class="faculties fullscreen-section" id="faculties">
+        <div class="section-number">02</div>
+        <div class="container">
+            <div class="section-header reveal-section">
+                <span class="section-tag" data-i18n="faculties.tag">Fakülteler</span>
+                <h2 class="section-title split-text" data-i18n="faculties.title">Akademik Programlarımız</h2>
+                <p class="section-description" data-i18n="faculties.description">Geniş yelpazede akademik programlar ve modern eğitim imkanları</p>
+            </div>
+            <div class="faculties-grid">
+                <div class="faculty-card reveal-left">
+                    <div class="faculty-icon">⚖️</div>
+                    <h3 data-i18n="facultiesItems.law">Hukuk Fakültesi</h3>
+                    <p data-i18n="facultiesItems.lawDesc">Modern hukuk eğitimi ile adalet sistemine katkı sağlayan hukukçular yetiştiriyoruz.</p>
+                    <a href="#" class="faculty-link" data-i18n="faculties.details">Detaylar →</a>
+                </div>
+                <div class="faculty-card reveal-scale">
+                    <div class="faculty-icon">🏗️</div>
+                    <h3 data-i18n="facultiesItems.engineering">Mühendislik ve Mimarlık</h3>
+                    <p data-i18n="facultiesItems.engineeringDesc">İnşaat, Bilgisayar, Mimarlık ve İç Mimarlık programları ile teknik uzmanlar yetiştiriyoruz.</p>
+                    <a href="#" class="faculty-link" data-i18n="faculties.details">Detaylar →</a>
+                </div>
+                <div class="faculty-card reveal-right">
+                    <div class="faculty-icon">🧠</div>
+                    <h3 data-i18n="facultiesItems.socialSciences">Sosyal Bilimler</h3>
+                    <p data-i18n="facultiesItems.socialSciencesDesc">Psikoloji ve Rehberlik programları ile topluma hizmet eden profesyoneller yetiştiriyoruz.</p>
+                    <a href="#" class="faculty-link" data-i18n="faculties.details">Detaylar →</a>
+                </div>
+                <div class="faculty-card reveal-left">
+                    <div class="faculty-icon">🏥</div>
+                    <h3 data-i18n="facultiesItems.healthSciences">Sağlık Bilimleri</h3>
+                    <p data-i18n="facultiesItems.healthSciencesDesc">Hemşirelik programı ile sağlık sektörüne nitelikli personel yetiştiriyoruz.</p>
+                    <a href="#" class="faculty-link" data-i18n="faculties.details">Detaylar →</a>
+                </div>
+                <div class="faculty-card reveal-scale">
+                    <div class="faculty-icon">🎓</div>
+                    <h3 data-i18n="facultiesItems.phd">Doktora Programı</h3>
+                    <p data-i18n="facultiesItems.phdDesc">Klinik Psikoloji alanında doktora programı ile akademik kariyer imkanı sunuyoruz.</p>
+                    <a href="#" class="faculty-link" data-i18n="faculties.details">Detaylar →</a>
+                </div>
+                <div class="faculty-card reveal-right">
+                    <div class="faculty-icon">🔬</div>
+                    <h3 data-i18n="facultiesItems.researchInstitutes">Araştırma Enstitüleri</h3>
+                    <p data-i18n="facultiesItems.researchInstitutesDesc">Balkan Araştırmaları ve Sosyal Bilimler Enstitüleri ile bilimsel araştırmalar yürütüyoruz.</p>
+                    <a href="#" class="faculty-link" data-i18n="faculties.details">Detaylar →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section class="research fullscreen-section parallax-section" id="research">
+        <div class="parallax-bg"></div>
+        <div class="section-number">03</div>
+        <div class="container">
+            <div class="section-header reveal-section">
+                <span class="section-tag" data-i18n="research.tag">Araştırma</span>
+                <h2 class="section-title split-text" data-i18n="research.title">Bilimsel Çalışmalar</h2>
+                <p class="section-description" data-i18n="research.description">Araştırma ve geliştirme faaliyetlerimiz</p>
+            </div>
+            <div class="research-content">
+                <div class="research-item reveal-left">
+                    <div class="research-icon">📚</div>
+                    <h3 data-i18n="researchItems.journal">Vision Journal</h3>
+                    <p data-i18n="researchItems.journalDesc">Akademik dergimiz ile bilimsel yayınlar yapıyoruz</p>
+                </div>
+                <div class="research-item reveal-scale">
+                    <div class="research-icon">🌍</div>
+                    <h3 data-i18n="researchItems.conferences">Uluslararası Konferanslar</h3>
+                    <p data-i18n="researchItems.conferencesDesc">Düzenli olarak uluslararası bilimsel konferanslar düzenliyoruz</p>
+                </div>
+                <div class="research-item reveal-right">
+                    <div class="research-icon">📖</div>
+                    <h3 data-i18n="researchItems.publications">Yayınlar</h3>
+                    <p data-i18n="researchItems.publicationsDesc">Akademik personelimizin bilimsel yayınları</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Collaborations Section -->
+    <section class="academic-collaborations" id="collaborations">
+        <div class="collaborations-bg"></div>
+        <div class="container">
+            <div class="collaborations-header">
+                <div class="collaborations-header-bar">
+                    <div class="collaborations-icon">🤝</div>
+                    <h2 class="collaborations-title">AKADEMİK <span class="underline">İŞBİRLİKLERİMİZ</span></h2>
+                </div>
+            </div>
+            <div class="collaborations-carousel-container">
+                <div class="collaborations-carousel-wrapper">
+                    <div class="collaborations-carousel-track">
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">KİLİS 7 ARALIK<br>ÜNİVERSİTESİ<br><span>2001</span></div>
+                            </div>
+                        </div>
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">MEHMET AKİF ERSOY<br>ÜNİVERSİTESİ<br><span>2006</span></div>
+                            </div>
+                        </div>
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">ÜNİVERSİTE<br>LOGO</div>
+                            </div>
+                        </div>
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">BALKAN UNIVERSITIES<br>ASSOCIATION<br><span>BUA</span></div>
+                            </div>
+                        </div>
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">CELAL BAYAR<br>ÜNİVERSİTESİ</div>
+                            </div>
+                        </div>
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">EDUCONS<br><span>UNIVERSITY</span></div>
+                            </div>
+                        </div>
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">ATATÜRK<br>ÜNİVERSİTESİ<br><span>1957</span></div>
+                            </div>
+                        </div>
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">ÜNİVERSİTE<br>LOGO</div>
+                            </div>
+                        </div>
+                        <div class="collaboration-card">
+                            <div class="collaboration-logo">
+                                <div class="logo-placeholder">ÜNİVERSİTE<br>LOGO</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="collaborations-prev" aria-label="Önceki">‹</button>
+                <button class="collaborations-next" aria-label="Sonraki">›</button>
+                <div class="collaborations-indicators">
+                    <span class="collaboration-indicator active"></span>
+                    <span class="collaboration-indicator"></span>
+                    <span class="collaboration-indicator"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news" id="news">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="news.tag">Haberler</span>
+                <h2 class="section-title" data-i18n="news.title">Son Haberler ve Duyurular</h2>
+                <p class="section-description" data-i18n="news.description">Üniversitemizden güncel haberler</p>
+            </div>
+            <div class="news-grid">
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="images/vizyon.png" alt="Vision University Logo" class="news-logo" onerror="this.style.display='none'">
+                        <div class="news-date">29 Ara 2025</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 data-i18n="newsItems.news1Title">Gostivar Belediye Başkan Adayı Dr. Valbon Limani Üniversitemizi Ziyaret Etti</h3>
+                        <p data-i18n="newsItems.news1Desc">Gostivar Belediye Başkan adayı Dr. Valbon Limani, üniversitemizi ziyaret ederek öğrencilerle bir araya geldi.</p>
+                        <a href="#" class="news-link" data-i18n="news.readMore">Devamını Oku →</a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="images/vizyon.png" alt="Vision University Logo" class="news-logo" onerror="this.style.display='none'">
+                        <div class="news-date">23 Ara 2025</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 data-i18n="newsItems.news2Title">12. Yıl Dönümümüzde 9 Yeni Akademik Ders Kitabı Tanıtıldı</h3>
+                        <p data-i18n="newsItems.news2Desc">Üniversitemizin 12. kuruluş yıl dönümünde 9 yeni akademik ders kitabı tanıtıldı.</p>
+                        <a href="#" class="news-link" data-i18n="news.readMore">Devamını Oku →</a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="images/vizyon.png" alt="Vision University Logo" class="news-logo" onerror="this.style.display='none'">
+                        <div class="news-date">18 Ara 2025</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 data-i18n="newsItems.news3Title">Öğrenci Bilimsel Sempozyumu Başarıyla Tamamlandı</h3>
+                        <p data-i18n="newsItems.news3Desc">Bilim ve İnovasyon temalı öğrenci bilimsel sempozyumu yoğun katılımla gerçekleştirildi.</p>
+                        <a href="#" class="news-link" data-i18n="news.readMore">Devamını Oku →</a>
+                    </div>
+                </article>
+            </div>
+            <div class="news-actions">
+                <a href="news.html" class="btn btn-outline" data-i18n="news.viewAll">Tüm Haberleri Gör</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Services Section -->
+    <section class="student-services" id="student-services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="studentServices.tag">Öğrenci Hizmetleri</span>
+                <h2 class="section-title" data-i18n="studentServices.title">Öğrencilerimize Sunduğumuz Hizmetler</h2>
+                <p class="section-description" data-i18n="studentServices.description">Öğrencilerimizin ihtiyaç duyduğu tüm hizmetlere kolayca erişebilmesi için</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3 data-i18n="studentServices.studentAffairs">Öğrenci İşleri</h3>
+                    <p data-i18n="studentServices.studentAffairsDesc">Kayıt, transkript, mezuniyet işlemleri ve diğer öğrenci işleri hizmetleri</p>
+                    <a href="#contact" class="service-link" data-i18n="studentServices.contactLink">İletişim →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💰</div>
+                    <h3 data-i18n="studentServices.scholarships">Burslar</h3>
+                    <p data-i18n="studentServices.scholarshipsDesc">Başarı, ihtiyaç ve özel burs programları hakkında bilgi ve başvuru</p>
+                    <a href="#contact" class="service-link" data-i18n="studentServices.detailsLink">Detaylar →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3 data-i18n="studentServices.dormitory">Yurt Bilgileri</h3>
+                    <p data-i18n="studentServices.dormitoryDesc">Öğrenci yurtları, konaklama imkanları ve başvuru süreçleri</p>
+                    <a href="#contact" class="service-link" data-i18n="studentServices.detailsLink">Detaylar →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🆔</div>
+                    <h3 data-i18n="studentServices.idCard">Kimlik Kartı</h3>
+                    <p data-i18n="studentServices.idCardDesc">Öğrenci kimlik kartı başvurusu ve yenileme işlemleri</p>
+                    <a href="#contact" class="service-link" data-i18n="studentServices.applicationLink">Başvuru →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h3 data-i18n="studentServices.library">Kütüphane</h3>
+                    <p data-i18n="studentServices.libraryDesc">Kütüphane hizmetleri, online katalog ve kaynak erişimi</p>
+                    <a href="#contact" class="service-link" data-i18n="studentServices.detailsLink">Detaylar →</a>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎯</div>
+                    <h3 data-i18n="studentServices.careerCenter">Kariyer Merkezi</h3>
+                    <p data-i18n="studentServices.careerCenterDesc">Kariyer danışmanlığı, staj ve iş imkanları</p>
+                    <a href="#contact" class="service-link" data-i18n="studentServices.detailsLink">Detaylar →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Academic Calendar Section -->
+    <section class="academic-calendar" id="academic-calendar">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="academicCalendar.tag">Akademik Takvim</span>
+                <h2 class="section-title" data-i18n="academicCalendar.title">2024-2025 Akademik Yılı</h2>
+                <p class="section-description" data-i18n="academicCalendar.description">Önemli akademik tarihler ve etkinlikler</p>
+            </div>
+            <div class="calendar-content">
+                <div class="calendar-item">
+                    <div class="calendar-date">
+                        <span class="month">Eylül</span>
+                        <span class="day">15</span>
+                    </div>
+                    <div class="calendar-info">
+                        <h4 data-i18n="academicCalendar.fallStart">Güz Dönemi Başlangıcı</h4>
+                        <p data-i18n="academicCalendar.fallStartDesc">2024-2025 Akademik yılı güz dönemi başlangıç tarihi</p>
+                    </div>
+                </div>
+                <div class="calendar-item">
+                    <div class="calendar-date">
+                        <span class="month">Aralık</span>
+                        <span class="day">20</span>
+                    </div>
+                    <div class="calendar-info">
+                        <h4 data-i18n="academicCalendar.fallExams">Final Sınavları</h4>
+                        <p data-i18n="academicCalendar.fallExamsDesc">Güz dönemi final sınavları başlangıç tarihi</p>
+                    </div>
+                </div>
+                <div class="calendar-item">
+                    <div class="calendar-date">
+                        <span class="month">Şubat</span>
+                        <span class="day">10</span>
+                    </div>
+                    <div class="calendar-info">
+                        <h4 data-i18n="academicCalendar.springStart">Bahar Dönemi Başlangıcı</h4>
+                        <p data-i18n="academicCalendar.springStartDesc">2024-2025 Akademik yılı bahar dönemi başlangıç tarihi</p>
+                    </div>
+                </div>
+                <div class="calendar-item">
+                    <div class="calendar-date">
+                        <span class="month">Mayıs</span>
+                        <span class="day">25</span>
+                    </div>
+                    <div class="calendar-info">
+                        <h4 data-i18n="academicCalendar.springExams">Final Sınavları</h4>
+                        <p data-i18n="academicCalendar.springExamsDesc">Bahar dönemi final sınavları başlangıç tarihi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Erasmus Section -->
+    <section class="erasmus" id="erasmus">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="erasmus.tag">Erasmus</span>
+                <h2 class="section-title" data-i18n="erasmus.title">Uluslararası Değişim Programları</h2>
+                <p class="section-description" data-i18n="erasmus.description">Avrupa ve dünya genelinde eğitim ve staj imkanları</p>
+            </div>
+            <div class="erasmus-content">
+                <div class="erasmus-card">
+                    <div class="erasmus-icon">🎓</div>
+                    <h3 data-i18n="erasmus.studentExchange">Öğrenci Değişimi</h3>
+                    <p data-i18n="erasmus.studentExchangeDesc">Avrupa üniversitelerinde 1-2 dönem eğitim görme imkanı</p>
+                </div>
+                <div class="erasmus-card">
+                    <div class="erasmus-icon">💼</div>
+                    <h3 data-i18n="erasmus.internship">Staj Programları</h3>
+                    <p data-i18n="erasmus.internshipDesc">Avrupa'da staj yapma ve iş deneyimi kazanma fırsatı</p>
+                </div>
+                <div class="erasmus-card">
+                    <div class="erasmus-icon">👨‍🏫</div>
+                    <h3 data-i18n="erasmus.facultyExchange">Öğretim Üyesi Değişimi</h3>
+                    <p data-i18n="erasmus.facultyExchangeDesc">Akademik personelimiz için öğretim hareketliliği</p>
+                </div>
+            </div>
+            <div class="erasmus-actions">
+                <a href="#contact" class="btn btn-primary" data-i18n="erasmus.apply">Başvuru Yap</a>
+                <a href="#contact" class="btn btn-outline" data-i18n="erasmus.moreInfo">Daha Fazla Bilgi</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag" data-i18n="contact.tag">İletişim</span>
+                <h2 class="section-title" data-i18n="contact.title">Bizimle İletişime Geçin</h2>
+                <p class="section-description" data-i18n="contact.description">Sorularınız için bize ulaşabilirsiniz</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4 data-i18n="contact.address">Adres</h4>
+                            <p>Ul. Major C. Filiposki No.1<br>Gostivar – Kuzey Makedonya</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4 data-i18n="contact.phone">Telefon</h4>
+                            <p>+389 42 222 325</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4 data-i18n="contact.email">E-Mail</h4>
+                            <p>info@vizyon.edu.mk</p>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1538.9330561906613!2d20.9065208964199!3d41.792643750176126!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1351576142ea288f%3A0xe7b4265b99bdc239!2sUluslararas%C4%B1%20Vizyon%20%C3%9Cniversitesi!5e1!3m2!1str!2str!4v1767703770090!5m2!1str!2str" 
+                            width="100%" 
+                            height="300" 
+                            style="border:0; border-radius: 15px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Ad Soyad" data-i18n-placeholder="contactForm.namePlaceholder" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="E-Mail" data-i18n-placeholder="contactForm.emailPlaceholder" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Konu" data-i18n-placeholder="contactForm.subjectPlaceholder" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Mesajınız" rows="5" data-i18n-placeholder="contactForm.messagePlaceholder" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="contact.send">Gönder</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VISION University</h3>
+                    <p data-i18n="footer.description">Geleceği şekillendiren eğitim anlayışı ile öğrencilerimize en iyi eğitim imkanlarını sunuyoruz.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.quickLinks">Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="#about" data-i18n="nav.about">Hakkımızda</a></li>
+                        <li><a href="#faculties" data-i18n="nav.faculties">Fakülteler</a></li>
+                        <li><a href="#research" data-i18n="nav.research">Araştırma</a></li>
+                        <li><a href="#news" data-i18n="nav.news">Haberler</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.student">Öğrenci</h4>
+                    <ul>
+                        <li><a href="#">VİBİS Portal</a></li>
+                        <li><a href="#" data-i18n="quickAccess.academicCalendar">Akademik Takvim</a></li>
+                        <li><a href="#" data-i18n="quickAccess.erasmus">Erasmus</a></li>
+                        <li><a href="application.html" data-i18n="nav.application">Başvuru</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.contact">İletişim</h4>
+                    <ul>
+                        <li>+389 42 222 325</li>
+                        <li>info@vizyon.edu.mk</li>
+                        <li>Gostivar, Kuzey Makedonya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 International Vision University. <span data-i18n="footer.copyright">Tüm hakları saklıdır.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/languages.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
+

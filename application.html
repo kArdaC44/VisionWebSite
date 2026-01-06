@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="International Vision University - Online Başvuru Formu">
+    <title>Başvuru Formu - Vision University</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .application-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--bg-secondary);
+        }
+        
+        .application-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .application-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .application-form {
+            background: var(--bg-primary);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--border-color);
+        }
+        
+        .form-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .form-section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .form-section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .form-label .required {
+            color: #ef4444;
+            margin-left: 0.25rem;
+        }
+        
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: var(--bg-primary);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-radio-group,
+        .form-checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .form-radio,
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+        
+        .form-radio input,
+        .form-checkbox input {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-color);
+        }
+        
+        .form-radio label,
+        .form-checkbox label {
+            cursor: pointer;
+            font-weight: 500;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid var(--border-color);
+        }
+        
+        .form-info {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .form-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-info p:last-child {
+            margin-bottom: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .application-form {
+                padding: 2rem 1.5rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/vizyon.png" alt="Vision University Logo" onerror="this.style.display='none'">
+                    <h2>VISION</h2>
+                    <span>University</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li><a href="about.html" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="index.html#faculties" class="nav-link">Fakülteler</a></li>
+                    <li><a href="index.html#research" class="nav-link">Araştırma</a></li>
+                    <li><a href="news.html" class="nav-link">Haberler</a></li>
+                    <li><a href="gallery.html" class="nav-link">Galeri</a></li>
+                    <li><a href="videos.html" class="nav-link">Videolar</a></li>
+                    <li><a href="index.html#contact" class="nav-link">İletişim</a></li>
+                    <li><a href="application.html" class="nav-link btn-apply active">Başvuru</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="lang-switcher" id="langSwitcher">TR</button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Application Page -->
+    <section class="application-page">
+        <div class="application-container">
+            <div class="application-header">
+                <span class="section-tag">Başvuru</span>
+                <h1 class="section-title">Online Başvuru Formu</h1>
+                <p class="section-description">Aşağıdaki formu doldurarak üniversitemize başvurabilirsiniz</p>
+            </div>
+
+            <div class="form-info">
+                <p><strong>Önemli Notlar:</strong></p>
+                <p>• Tüm alanlar zorunludur ve eksiksiz doldurulmalıdır.</p>
+                <p>• Başvurunuz incelendikten sonra size e-posta ile bilgi verilecektir.</p>
+                <p>• Gerekli belgeleri başvuru sonrası yüklemeniz gerekecektir.</p>
+            </div>
+
+            <form class="application-form" id="applicationForm">
+                <!-- Kişisel Bilgiler -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Kişisel Bilgiler</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ad Soyad <span class="required">*</span></label>
+                            <input type="text" class="form-input" name="fullName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Doğum Tarihi <span class="required">*</span></label>
+                            <input type="date" class="form-input" name="birthDate" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">E-Mail <span class="required">*</span></label>
+                            <input type="email" class="form-input" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Telefon <span class="required">*</span></label>
+                            <input type="tel" class="form-input" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group form-group-full">
+                            <label class="form-label">İkametgah Adresi <span class="required">*</span></label>
+                            <textarea class="form-textarea" name="address" required></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Eğitim Bilgileri -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Eğitim Bilgileri</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Eğitim Seviyesi <span class="required">*</span></label>
+                            <select class="form-select" name="educationLevel" required>
+                                <option value="">Seçiniz...</option>
+                                <option value="lisans">Lisans</option>
+                                <option value="lisans-tamamlama">Lisans Tamamlama</option>
+                                <option value="yuksek-lisans">Yüksek Lisans</option>
+                                <option value="doktora">Doktora</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Eğitim Statüsü <span class="required">*</span></label>
+                            <div class="form-radio-group">
+                                <div class="form-radio">
+                                    <input type="radio" id="status-regular" name="educationStatus" value="orgun" required>
+                                    <label for="status-regular">Örgün</label>
+                                </div>
+                                <div class="form-radio">
+                                    <input type="radio" id="status-excused" name="educationStatus" value="orgun-mazeretli" required>
+                                    <label for="status-excused">Örgün-Mazeretli</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bölüm Seçimi -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Bölüm Seçimi</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Başvurulan Bölüm <span class="required">*</span></label>
+                            <select class="form-select" name="department" required>
+                                <option value="">Seçiniz...</option>
+                                <optgroup label="Hukuk Fakültesi">
+                                    <option value="hukuk">Hukuk</option>
+                                </optgroup>
+                                <optgroup label="Mühendislik ve Mimarlık Fakültesi">
+                                    <option value="insaat-muhendisligi">İnşaat Mühendisliği</option>
+                                    <option value="bilgisayar-muhendisligi">Bilgisayar Mühendisliği</option>
+                                    <option value="mimarlik">Mimarlık</option>
+                                    <option value="ic-mimarlik">İç Mimarlık</option>
+                                </optgroup>
+                                <optgroup label="Sosyal Bilimler Fakültesi">
+                                    <option value="psikoloji">Psikoloji</option>
+                                    <option value="rehberlik">Rehberlik</option>
+                                </optgroup>
+                                <optgroup label="Sağlık Bilimleri Fakültesi">
+                                    <option value="hemsirelik">Hemşirelik</option>
+                                </optgroup>
+                                <optgroup label="Doktora Programı">
+                                    <option value="klinik-psikoloji">Klinik Psikoloji - Doktora</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ek Bilgiler -->
+                <div class="form-section">
+                    <h2 class="form-section-title">Ek Bilgiler</h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Önceki Eğitim Bilgileri</label>
+                            <textarea class="form-textarea" name="previousEducation" placeholder="Daha önce aldığınız eğitimler hakkında bilgi veriniz..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group form-group-full">
+                            <label class="form-label">Ek Notlar</label>
+                            <textarea class="form-textarea" name="notes" placeholder="Eklemek istediğiniz başka bilgiler varsa yazabilirsiniz..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group form-group-full">
+                            <div class="form-checkbox">
+                                <input type="checkbox" id="consent" name="consent" required>
+                                <label for="consent">
+                                    <span class="required">*</span> Kişisel verilerimin işlenmesine ve iletişim bilgilerime ulaşılmasına izin veriyorum.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">Temizle</button>
+                    <button type="submit" class="btn btn-primary">Başvuruyu Gönder</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VISION University</h3>
+                    <p>Geleceği şekillendiren eğitim anlayışı ile öğrencilerimize en iyi eğitim imkanlarını sunuyoruz.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="index.html#about">Hakkımızda</a></li>
+                        <li><a href="index.html#faculties">Fakülteler</a></li>
+                        <li><a href="index.html#research">Araştırma</a></li>
+                        <li><a href="index.html#news">Haberler</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Öğrenci</h4>
+                    <ul>
+                        <li><a href="#">VİBİS Portal</a></li>
+                        <li><a href="#">Akademik Takvim</a></li>
+                        <li><a href="#">Erasmus</a></li>
+                        <li><a href="application.html">Başvuru</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li>+389 42 222 325</li>
+                        <li>info@vizyon.edu.mk</li>
+                        <li>Gostivar, Kuzey Makedonya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 International Vision University. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/languages.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Application Form Handling
+        const applicationForm = document.getElementById('applicationForm');
+        
+        if (applicationForm) {
+            applicationForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(applicationForm);
+                const data = Object.fromEntries(formData);
+                
+                // Validate required fields
+                const requiredFields = ['fullName', 'birthDate', 'email', 'phone', 'address', 'educationLevel', 'educationStatus', 'department', 'consent'];
+                let isValid = true;
+                
+                requiredFields.forEach(field => {
+                    if (!data[field]) {
+                        isValid = false;
+                    }
+                });
+                
+                if (!isValid) {
+                    showNotification('Lütfen tüm zorunlu alanları doldurunuz!', 'error');
+                    return;
+                }
+                
+                // Here you would normally send the data to a server
+                // For now, we'll just show a success message
+                console.log('Form Data:', data);
+                showNotification('Başvurunuz başarıyla gönderildi! En kısa sürede size dönüş yapacağız.', 'success');
+                applicationForm.reset();
+            });
+        }
+        
+        // Enhanced form validation
+        const formInputs = document.querySelectorAll('.form-input, .form-select, .form-textarea');
+        formInputs.forEach(input => {
+            input.addEventListener('blur', function() {
+                if (this.hasAttribute('required') && !this.value) {
+                    this.style.borderColor = '#ef4444';
+                } else {
+                    this.style.borderColor = '';
+                }
+            });
+            
+            input.addEventListener('input', function() {
+                if (this.style.borderColor === 'rgb(239, 68, 68)') {
+                    this.style.borderColor = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="International Vision University - Haberler ve Duyurular">
+    <title>Haberler - Vision University</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .news-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--bg-secondary);
+        }
+        
+        .news-filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .news-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .news-main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .news-article {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+        
+        .news-article:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .news-article.featured {
+            grid-column: 1 / -1;
+        }
+        
+        .news-article-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .news-article-content {
+            padding: 2rem;
+        }
+        
+        .news-article-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .news-article-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .news-article h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .news-article p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+        
+        .news-article-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .news-article-link:hover {
+            gap: 1rem;
+        }
+        
+        .news-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .sidebar-widget {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+        
+        .sidebar-widget h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        .recent-news-item {
+            display: flex;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .recent-news-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .recent-news-image {
+            width: 100px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .recent-news-content h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .recent-news-content p {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .categories-list {
+            list-style: none;
+        }
+        
+        .categories-list li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .categories-list a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+        
+        .categories-list a:hover {
+            color: var(--primary-color);
+        }
+        
+        .categories-list span {
+            background: var(--bg-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .pagination-btn {
+            padding: 0.75rem 1.25rem;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+        
+        .pagination-btn:hover,
+        .pagination-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        @media (max-width: 1024px) {
+            .news-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/vizyon.png" alt="Vision University Logo" onerror="this.style.display='none'">
+                    <h2>VISION</h2>
+                    <span>University</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li><a href="about.html" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="index.html#faculties" class="nav-link">Fakülteler</a></li>
+                    <li><a href="index.html#research" class="nav-link">Araştırma</a></li>
+                    <li><a href="news.html" class="nav-link active">Haberler</a></li>
+                    <li><a href="gallery.html" class="nav-link">Galeri</a></li>
+                    <li><a href="videos.html" class="nav-link">Videolar</a></li>
+                    <li><a href="index.html#contact" class="nav-link">İletişim</a></li>
+                    <li><a href="application.html" class="nav-link btn-apply">Başvuru</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="lang-switcher" id="langSwitcher">TR</button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- News Page -->
+    <section class="news-page">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Haberler</span>
+                <h2 class="section-title">Son Haberler ve Duyurular</h2>
+                <p class="section-description">Üniversitemizden güncel haberler</p>
+            </div>
+            
+            <div class="news-filters">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="announcements">Duyurular</button>
+                <button class="filter-btn" data-filter="events">Etkinlikler</button>
+                <button class="filter-btn" data-filter="academic">Akademik</button>
+                <button class="filter-btn" data-filter="sports">Spor</button>
+            </div>
+            
+            <div class="news-layout">
+                <div class="news-main">
+                    <article class="news-article featured" data-category="announcements">
+                        <img src="images/vizyonana1.jpg" alt="Gostivar Belediye Başkan Adayı Ziyareti" class="news-article-image">
+                        <div class="news-article-content">
+                            <div class="news-article-meta">
+                                <span>📅 29 Ara 2025</span>
+                                <span>👁️ 1.2K görüntüleme</span>
+                                <span>🏷️ Duyurular</span>
+                            </div>
+                            <h2>Gostivar Belediye Başkan Adayı Dr. Valbon Limani Üniversitemizi Ziyaret Etti</h2>
+                            <p>Gostivar Belediye Başkan adayı Dr. Valbon Limani, üniversitemizi ziyaret ederek öğrencilerle bir araya geldi. Ziyaret sırasında üniversitemizin eğitim kalitesi, akademik programlar ve öğrenci hizmetleri hakkında bilgi aldı. Dr. Limani, üniversitemizin bölgeye katkılarından övgüyle bahsetti ve gelecekteki işbirlikleri için görüşmeler yapıldı.</p>
+                            <a href="#" class="news-article-link">Devamını Oku →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-article" data-category="academic">
+                        <img src="images/vizyonana2.jpg" alt="12. Yıl Dönümü" class="news-article-image">
+                        <div class="news-article-content">
+                            <div class="news-article-meta">
+                                <span>📅 23 Ara 2025</span>
+                                <span>👁️ 2.1K görüntüleme</span>
+                                <span>🏷️ Akademik</span>
+                            </div>
+                            <h2>12. Yıl Dönümümüzde 9 Yeni Akademik Ders Kitabı Tanıtıldı</h2>
+                            <p>Üniversitemizin 12. kuruluş yıl dönümünde 9 yeni akademik ders kitabı tanıtıldı. Bu kitaplar, akademik personelimiz tarafından hazırlanmış ve uluslararası standartlarda yayınlanmıştır. Kitaplar, öğrencilerimizin eğitim kalitesini artırmak ve güncel bilgilere erişim sağlamak amacıyla hazırlanmıştır.</p>
+                            <a href="#" class="news-article-link">Devamını Oku →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-article" data-category="events">
+                        <img src="images/vizyonana6.jpg" alt="Öğrenci Sempozyumu" class="news-article-image">
+                        <div class="news-article-content">
+                            <div class="news-article-meta">
+                                <span>📅 18 Ara 2025</span>
+                                <span>👁️ 890 görüntüleme</span>
+                                <span>🏷️ Etkinlikler</span>
+                            </div>
+                            <h2>Öğrenci Bilimsel Sempozyumu Başarıyla Tamamlandı</h2>
+                            <p>Bilim ve İnovasyon temalı öğrenci bilimsel sempozyumu yoğun katılımla gerçekleştirildi. Sempozyumda öğrencilerimiz projelerini sundu ve jüri tarafından değerlendirildi. En iyi projeler ödüllendirildi ve öğrencilerimiz bilimsel araştırma deneyimi kazandı.</p>
+                            <a href="#" class="news-article-link">Devamını Oku →</a>
+                        </div>
+                    </article>
+                    
+                    <article class="news-article" data-category="academic">
+                        <img src="images/vizyonana3.jpg" alt="Erasmus Programı" class="news-article-image">
+                        <div class="news-article-content">
+                            <div class="news-article-meta">
+                                <span>📅 10 Oca 2025</span>
+                                <span>👁️ 1.5K görüntüleme</span>
+                                <span>🏷️ Akademik</span>
+                            </div>
+                            <h2>Erasmus+ Programı Başvuruları Başladı</h2>
+                            <p>2025-2026 akademik yılı için Erasmus+ programı başvuruları başladı. Öğrencilerimiz Avrupa üniversitelerinde eğitim görme ve staj yapma imkanına sahip olacak. Başvuru süreci ve gereklilikler hakkında bilgilendirme toplantıları düzenlenecek.</p>
+                            <a href="#" class="news-article-link">Devamını Oku →</a>
+                        </div>
+                    </article>
+                </div>
+                
+                <aside class="news-sidebar">
+                    <div class="sidebar-widget">
+                        <h3>Son Haberler</h3>
+                        <div class="recent-news-item">
+                            <img src="images/vizyonana4.jpg" alt="Haber" class="recent-news-image">
+                            <div class="recent-news-content">
+                                <h4>Yeni Laboratuvarlar Açıldı</h4>
+                                <p>5 Oca 2025</p>
+                            </div>
+                        </div>
+                        <div class="recent-news-item">
+                            <img src="images/vizyonana5.jpg" alt="Haber" class="recent-news-image">
+                            <div class="recent-news-content">
+                                <h4>Öğrenci Kulüpleri Etkinlikleri</h4>
+                                <p>3 Oca 2025</p>
+                            </div>
+                        </div>
+                        <div class="recent-news-item">
+                            <img src="images/vizyonana8.jpg" alt="Haber" class="recent-news-image">
+                            <div class="recent-news-content">
+                                <h4>Uluslararası Konferans</h4>
+                                <p>28 Ara 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-widget">
+                        <h3>Kategoriler</h3>
+                        <ul class="categories-list">
+                            <li><a href="#">Duyurular <span>12</span></a></li>
+                            <li><a href="#">Etkinlikler <span>8</span></a></li>
+                            <li><a href="#">Akademik <span>15</span></a></li>
+                            <li><a href="#">Spor <span>5</span></a></li>
+                            <li><a href="#">Kültür <span>7</span></a></li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+            
+            <div class="pagination">
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VISION University</h3>
+                    <p>Geleceği şekillendiren eğitim anlayışı ile öğrencilerimize en iyi eğitim imkanlarını sunuyoruz.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="about.html">Hakkımızda</a></li>
+                        <li><a href="index.html#faculties">Fakülteler</a></li>
+                        <li><a href="index.html#research">Araştırma</a></li>
+                        <li><a href="news.html">Haberler</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Öğrenci</h4>
+                    <ul>
+                        <li><a href="#">VİBİS Portal</a></li>
+                        <li><a href="#">Akademik Takvim</a></li>
+                        <li><a href="#">Erasmus</a></li>
+                        <li><a href="application.html">Başvuru</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li>+389 42 222 325</li>
+                        <li>info@vizyon.edu.mk</li>
+                        <li>Gostivar, Kuzey Makedonya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 International Vision University. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/languages.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // News Filter
+        const newsFilterButtons = document.querySelectorAll('.news-filters .filter-btn');
+        const newsArticles = document.querySelectorAll('.news-article');
+        
+        newsFilterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                newsFilterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                newsArticles.forEach(article => {
+                    if (filter === 'all' || article.getAttribute('data-category') === filter) {
+                        article.style.display = 'block';
+                        setTimeout(() => {
+                            article.style.opacity = '1';
+                        }, 10);
+                    } else {
+                        article.style.opacity = '0';
+                        setTimeout(() => {
+                            article.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Pagination
+        const paginationButtons = document.querySelectorAll('.pagination-btn');
+        paginationButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                paginationButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                // Here you would load new page content
+            });
+        });
+    </script>
+</body>
+</html>
+

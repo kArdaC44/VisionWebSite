@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="International Vision University - Video Galerisi">
+    <title>Videolar - Vision University</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .videos-page {
+            padding-top: 100px;
+            min-height: 100vh;
+            background: var(--bg-secondary);
+        }
+        
+        .video-filters {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .filter-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+        
+        .video-card {
+            background: var(--bg-primary);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-xl);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: var(--bg-secondary);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(37, 99, 235, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .video-thumbnail:hover .video-play-button {
+            background: var(--primary-color);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .video-info {
+            padding: 1.5rem;
+        }
+        
+        .video-info h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        .video-info p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .video-meta {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .video-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Video Modal */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .video-modal.active {
+            display: flex;
+        }
+        
+        .video-modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 1200px;
+            aspect-ratio: 16/9;
+        }
+        
+        .video-modal-content iframe {
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+        
+        .video-modal-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .video-modal-close:hover {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            .videos-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .video-modal-content {
+                width: 95%;
+            }
+            
+            .video-modal-close {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/vizyon.png" alt="Vision University Logo" onerror="this.style.display='none'">
+                    <h2>VISION</h2>
+                    <span>University</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li><a href="about.html" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="index.html#faculties" class="nav-link">Fakülteler</a></li>
+                    <li><a href="index.html#research" class="nav-link">Araştırma</a></li>
+                    <li><a href="news.html" class="nav-link">Haberler</a></li>
+                    <li><a href="gallery.html" class="nav-link">Galeri</a></li>
+                    <li><a href="videos.html" class="nav-link active">Videolar</a></li>
+                    <li><a href="index.html#contact" class="nav-link">İletişim</a></li>
+                    <li><a href="application.html" class="nav-link btn-apply">Başvuru</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="lang-switcher" id="langSwitcher">TR</button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Videos Page -->
+    <section class="videos-page">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Videolar</span>
+                <h2 class="section-title">Video Galerisi</h2>
+                <p class="section-description">Üniversitemizden videolar</p>
+            </div>
+            
+            <div class="video-filters">
+                <button class="filter-btn active" data-filter="all">Tümü</button>
+                <button class="filter-btn" data-filter="campus">Kampüs</button>
+                <button class="filter-btn" data-filter="events">Etkinlikler</button>
+                <button class="filter-btn" data-filter="academic">Akademik</button>
+                <button class="filter-btn" data-filter="testimonials">Öğrenci Görüşleri</button>
+            </div>
+            
+            <div class="videos-grid" id="videosGrid">
+                <div class="video-card" data-category="campus">
+                    <div class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                        <img src="images/vizyonana1.jpg" alt="Kampüs Tanıtımı">
+                        <div class="video-play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Kampüs Tanıtımı</h3>
+                        <p>Modern kampüsümüzü ve olanaklarımızı keşfedin. Teknoloji ile donatılmış sınıflar, laboratuvarlar ve sosyal alanlar.</p>
+                        <div class="video-meta">
+                            <span>📅 15 Oca 2025</span>
+                            <span>👁️ 1.2K görüntüleme</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-category="academic">
+                    <div class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                        <img src="images/vizyonana3.jpg" alt="Akademik Programlar">
+                        <div class="video-play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Akademik Programlar</h3>
+                        <p>Fakültelerimiz ve akademik programlarımız hakkında detaylı bilgi. Hangi bölümü seçmelisiniz?</p>
+                        <div class="video-meta">
+                            <span>📅 10 Oca 2025</span>
+                            <span>👁️ 890 görüntüleme</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-category="events">
+                    <div class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                        <img src="images/vizyonana6.jpg" alt="Öğrenci Sempozyumu">
+                        <div class="video-play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Öğrenci Bilimsel Sempozyumu</h3>
+                        <p>Bilim ve İnovasyon temalı öğrenci bilimsel sempozyumundan görüntüler. Öğrencilerimizin projeleri.</p>
+                        <div class="video-meta">
+                            <span>📅 18 Ara 2024</span>
+                            <span>👁️ 2.1K görüntüleme</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-category="testimonials">
+                    <div class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                        <img src="images/vizyonana5.jpg" alt="Öğrenci Görüşleri">
+                        <div class="video-play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Öğrenci Görüşleri</h3>
+                        <p>Mezunlarımız ve öğrencilerimiz Vision University deneyimlerini paylaşıyor. Neden Vision University?</p>
+                        <div class="video-meta">
+                            <span>📅 5 Oca 2025</span>
+                            <span>👁️ 1.5K görüntüleme</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-category="campus">
+                    <div class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                        <img src="images/vizyonana2.jpg" alt="Kütüphane Turu">
+                        <div class="video-play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Kütüphane Turu</h3>
+                        <p>Geniş kitap koleksiyonumuz ve dijital kaynaklarımızla tanışın. Çalışma alanları ve hizmetlerimiz.</p>
+                        <div class="video-meta">
+                            <span>📅 8 Oca 2025</span>
+                            <span>👁️ 750 görüntüleme</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="video-card" data-category="events">
+                    <div class="video-thumbnail" data-video="https://www.youtube.com/embed/dQw4w9WgXcQ">
+                        <img src="images/vizyonana8.jpg" alt="Uluslararası İşbirlikleri">
+                        <div class="video-play-button">▶</div>
+                    </div>
+                    <div class="video-info">
+                        <h3>Uluslararası İşbirlikleri</h3>
+                        <p>Erasmus programı ve uluslararası değişim programları hakkında bilgi. Dünya çapında ortaklıklarımız.</p>
+                        <div class="video-meta">
+                            <span>📅 12 Oca 2025</span>
+                            <span>👁️ 980 görüntüleme</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="video-modal" id="videoModal">
+        <button class="video-modal-close" id="videoModalClose">&times;</button>
+        <div class="video-modal-content">
+            <iframe id="videoFrame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VISION University</h3>
+                    <p>Geleceği şekillendiren eğitim anlayışı ile öğrencilerimize en iyi eğitim imkanlarını sunuyoruz.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="about.html">Hakkımızda</a></li>
+                        <li><a href="index.html#faculties">Fakülteler</a></li>
+                        <li><a href="index.html#research">Araştırma</a></li>
+                        <li><a href="news.html">Haberler</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Öğrenci</h4>
+                    <ul>
+                        <li><a href="#">VİBİS Portal</a></li>
+                        <li><a href="#">Akademik Takvim</a></li>
+                        <li><a href="#">Erasmus</a></li>
+                        <li><a href="application.html">Başvuru</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>İletişim</h4>
+                    <ul>
+                        <li>+389 42 222 325</li>
+                        <li>info@vizyon.edu.mk</li>
+                        <li>Gostivar, Kuzey Makedonya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 International Vision University. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/languages.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Video Filter
+        const videoFilterButtons = document.querySelectorAll('.filter-btn');
+        const videoCards = document.querySelectorAll('.video-card');
+        
+        videoFilterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                videoFilterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                
+                videoCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'scale(1)';
+                        }, 10);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.8)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+        
+        // Video Modal
+        const videoModal = document.getElementById('videoModal');
+        const videoFrame = document.getElementById('videoFrame');
+        const videoModalClose = document.getElementById('videoModalClose');
+        const videoThumbnails = document.querySelectorAll('.video-thumbnail');
+        
+        videoThumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', () => {
+                const videoUrl = thumbnail.getAttribute('data-video');
+                videoFrame.src = videoUrl + '?autoplay=1';
+                videoModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        function closeVideoModal() {
+            videoModal.classList.remove('active');
+            videoFrame.src = '';
+            document.body.style.overflow = '';
+        }
+        
+        videoModalClose.addEventListener('click', closeVideoModal);
+        
+        videoModal.addEventListener('click', (e) => {
+            if (e.target === videoModal) {
+                closeVideoModal();
+            }
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (videoModal.classList.contains('active') && e.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
+    </script>
+</body>
+</html>
+

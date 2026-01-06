@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="International Vision University - Hakkımızda">
+    <title>Hakkımızda - Vision University</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .about-page {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        .about-nav {
+            background: var(--bg-secondary);
+            padding: 2rem 0;
+            margin-bottom: 3rem;
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .about-nav-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .about-nav-link {
+            padding: 0.75rem 1.5rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--border-color);
+        }
+        
+        .about-nav-link:hover,
+        .about-nav-link.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .about-section {
+            padding: 4rem 0;
+            scroll-margin-top: 200px;
+        }
+        
+        .about-section:nth-child(even) {
+            background: var(--bg-secondary);
+        }
+        
+        .rector-card {
+            background: var(--bg-primary);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .rector-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 4px solid var(--primary-color);
+        }
+        
+        .rector-info h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .rector-info .title {
+            color: var(--text-secondary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .rector-info p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .history-timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            padding-left: 3rem;
+        }
+        
+        .history-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 0.5rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 4px solid var(--bg-primary);
+        }
+        
+        .timeline-year {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-content h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+        
+        .timeline-content p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        .org-chart {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .org-level {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        
+        .org-item {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--border-color);
+            min-width: 200px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        
+        .org-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+        
+        .org-item h4 {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .org-item p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+        
+        .documents-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .document-item {
+            background: var(--bg-primary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+        }
+        
+        .document-item:hover {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+        
+        .document-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+        
+        .document-info h4 {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .document-info p {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin: 0;
+        }
+        
+        .document-download {
+            margin-left: auto;
+            padding: 0.5rem 1rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            transition: var(--transition);
+        }
+        
+        .document-download:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        @media (max-width: 768px) {
+            .rector-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .rector-image {
+                margin: 0 auto;
+            }
+            
+            .about-nav-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/vizyon.png" alt="Vision University Logo" onerror="this.style.display='none'">
+                    <h2>VISION</h2>
+                    <span>University</span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link" id="nav-home">Ana Sayfa</a></li>
+                    <li><a href="about.html" class="nav-link active" id="nav-about">Hakkımızda</a></li>
+                    <li><a href="index.html#faculties" class="nav-link" id="nav-faculties">Fakülteler</a></li>
+                    <li><a href="index.html#research" class="nav-link" id="nav-research">Araştırma</a></li>
+                    <li><a href="news.html" class="nav-link" id="nav-news">Haberler</a></li>
+                    <li><a href="gallery.html" class="nav-link" id="nav-gallery">Galeri</a></li>
+                    <li><a href="videos.html" class="nav-link" id="nav-videos">Videolar</a></li>
+                    <li><a href="index.html#contact" class="nav-link" id="nav-contact">İletişim</a></li>
+                    <li><a href="application.html" class="nav-link btn-apply" id="nav-application">Başvuru</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="lang-switcher" id="langSwitcher">TR</button>
+                    <button class="theme-toggle" id="themeToggle">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Navigation -->
+    <div class="about-nav">
+        <div class="container">
+            <div class="about-nav-links">
+                <a href="#rector" class="about-nav-link" data-i18n="aboutPage.rector">Rektör</a>
+                <a href="#history" class="about-nav-link" data-i18n="aboutPage.history">Tarihçe</a>
+                <a href="#organization" class="about-nav-link" data-i18n="aboutPage.organization">Organizasyon</a>
+                <a href="#documents" class="about-nav-link" data-i18n="about.documents">Önemli Belgeler</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div class="about-page">
+        <!-- Rector Section -->
+        <section class="about-section" id="rector">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag" data-i18n="aboutPage.rector">Rektör</span>
+                    <h2 class="section-title" data-i18n="aboutPage.rectorTitle">Rektörümüz</h2>
+                    <p class="section-description" data-i18n="aboutPage.rectorDesc">Üniversitemizin liderliğini yapan rektörümüz hakkında</p>
+                </div>
+                <div class="rector-card">
+                    <div class="rector-image">👨‍🎓</div>
+                    <div class="rector-info">
+                        <h3 data-i18n="aboutPage.rectorName">Prof. Dr. Ahmet Vecdi Can</h3>
+                        <p class="title" data-i18n="aboutPage.rectorPosition">Rektör</p>
+                        <p data-i18n="aboutPage.rectorBio1">Prof. Dr. Ahmet Vecdi Can, uluslararası eğitim alanında geniş deneyime sahip bir akademisyendir. Üniversitemizin kuruluşundan bu yana eğitim kalitesinin artırılması ve uluslararası standartlara ulaşılması için önemli katkılar sağlamıştır.</p>
+                        <p data-i18n="aboutPage.rectorBio2">Akademik kariyeri boyunca birçok uluslararası projede yer almış ve çok sayıda bilimsel yayına imza atmıştır. Öğrenci odaklı eğitim anlayışı ve yenilikçi yaklaşımı ile üniversitemizi bölgesinde öncü bir konuma taşımıştır.</p>
+                        <p data-i18n="aboutPage.rectorBio3">Rektörümüz, öğrencilerimizin akademik ve kişisel gelişimlerini desteklemek, uluslararası işbirliklerini güçlendirmek ve araştırma faaliyetlerini artırmak için çalışmaktadır.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="about-section" id="history">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag" data-i18n="aboutPage.history">Tarihçe</span>
+                    <h2 class="section-title" data-i18n="aboutPage.historyTitle">Üniversitemizin Tarihçesi</h2>
+                    <p class="section-description" data-i18n="aboutPage.historyDesc">Kuruluşumuzdan bugüne kadar geçen süreç</p>
+                </div>
+                <div class="history-timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2013</div>
+                        <div class="timeline-content">
+                            <h4 data-i18n="aboutPage.history2013">Kuruluş</h4>
+                            <p data-i18n="aboutPage.history2013Desc">International Vision University, Kuzey Makedonya'da eğitim alanında önemli bir boşluğu doldurmak amacıyla kuruldu. Üniversitemiz, modern eğitim anlayışı ve uluslararası standartlarla eğitim vermeye başladı.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2014</div>
+                        <div class="timeline-content">
+                            <h4 data-i18n="aboutPage.history2014">İlk Mezunlar</h4>
+                            <p data-i18n="aboutPage.history2014Desc">Üniversitemizden ilk mezunlarını verdi. Bu mezunlar, eğitim kalitemizin en önemli göstergesi oldu ve başarılı kariyerlerine başladılar.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2016</div>
+                        <div class="timeline-content">
+                            <h4 data-i18n="aboutPage.history2016">Erasmus Programı</h4>
+                            <p data-i18n="aboutPage.history2016Desc">Avrupa Birliği Erasmus+ programına dahil olduk. Bu sayede öğrencilerimiz ve akademik personelimiz uluslararası değişim programlarına katılmaya başladı.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2018</div>
+                        <div class="timeline-content">
+                            <h4 data-i18n="aboutPage.history2018">Yeni Fakülteler</h4>
+                            <p data-i18n="aboutPage.history2018Desc">Mühendislik ve Mimarlık Fakültesi ile Sağlık Bilimleri Fakültesi açıldı. Böylece eğitim programlarımız genişledi ve daha fazla öğrenciye hizmet vermeye başladık.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2020</div>
+                        <div class="timeline-content">
+                            <h4 data-i18n="aboutPage.history2020">Doktora Programı</h4>
+                            <p data-i18n="aboutPage.history2020Desc">Klinik Psikoloji alanında doktora programı açıldı. Bu program ile üniversitemiz lisansüstü eğitim alanında da hizmet vermeye başladı.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2023</div>
+                        <div class="timeline-content">
+                            <h4 data-i18n="aboutPage.history2023">10. Yıl</h4>
+                            <p data-i18n="aboutPage.history2023Desc">Üniversitemiz 10. yılını kutladı. Bu süre zarfında binlerce öğrenci mezun oldu ve uluslararası arenada tanınırlığımız arttı.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Organization Section -->
+        <section class="about-section" id="organization">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag" data-i18n="aboutPage.organization">Organizasyon</span>
+                    <h2 class="section-title" data-i18n="aboutPage.orgTitle">Organizasyon Yapımız</h2>
+                    <p class="section-description" data-i18n="aboutPage.orgDesc">Üniversitemizin yönetim ve organizasyon yapısı</p>
+                </div>
+                <div class="org-chart">
+                    <div class="org-level">
+                        <div class="org-item">
+                            <h4 data-i18n="aboutPage.orgRector">Rektör</h4>
+                            <p>Prof. Dr. Ahmet Vecdi Can</p>
+                        </div>
+                    </div>
+                    <div class="org-level">
+                        <div class="org-item">
+                            <h4 data-i18n="aboutPage.orgViceRectorAcademic">Rektör Yardımcısı</h4>
+                            <p data-i18n="aboutPage.orgViceRectorAcademicDesc">Akademik İşler</p>
+                        </div>
+                        <div class="org-item">
+                            <h4 data-i18n="aboutPage.orgViceRectorAdmin">Rektör Yardımcısı</h4>
+                            <p data-i18n="aboutPage.orgViceRectorAdminDesc">İdari İşler</p>
+                        </div>
+                    </div>
+                    <div class="org-level">
+                        <div class="org-item">
+                            <h4 data-i18n="facultiesItems.law">Hukuk Fakültesi</h4>
+                            <p data-i18n="aboutPage.orgDean">Dekanlık</p>
+                        </div>
+                        <div class="org-item">
+                            <h4 data-i18n="facultiesItems.engineering">Mühendislik ve Mimarlık</h4>
+                            <p data-i18n="aboutPage.orgDean">Dekanlık</p>
+                        </div>
+                        <div class="org-item">
+                            <h4 data-i18n="facultiesItems.socialSciences">Sosyal Bilimler</h4>
+                            <p data-i18n="aboutPage.orgDean">Dekanlık</p>
+                        </div>
+                        <div class="org-item">
+                            <h4 data-i18n="facultiesItems.healthSciences">Sağlık Bilimleri</h4>
+                            <p data-i18n="aboutPage.orgDean">Dekanlık</p>
+                        </div>
+                    </div>
+                    <div class="org-level">
+                        <div class="org-item">
+                            <h4 data-i18n="aboutPage.orgStudentAffairs">Öğrenci İşleri</h4>
+                            <p data-i18n="aboutPage.orgStudentAffairsDesc">Daire Başkanlığı</p>
+                        </div>
+                        <div class="org-item">
+                            <h4 data-i18n="aboutPage.orgFinance">Mali İşler</h4>
+                            <p data-i18n="aboutPage.orgFinanceDesc">Daire Başkanlığı</p>
+                        </div>
+                        <div class="org-item">
+                            <h4 data-i18n="aboutPage.orgIT">Bilgi İşlem</h4>
+                            <p data-i18n="aboutPage.orgITDesc">Daire Başkanlığı</p>
+                        </div>
+                        <div class="org-item">
+                            <h4 data-i18n="aboutPage.orgInternational">Uluslararası İlişkiler</h4>
+                            <p data-i18n="aboutPage.orgInternationalDesc">Daire Başkanlığı</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documents Section -->
+        <section class="about-section" id="documents">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag" data-i18n="aboutPage.documents">Belgeler</span>
+                    <h2 class="section-title" data-i18n="aboutPage.docsTitle">Önemli Belgeler</h2>
+                    <p class="section-description" data-i18n="aboutPage.docsDesc">Üniversitemizle ilgili önemli belge ve dokümanlar</p>
+                </div>
+                <div class="documents-list">
+                    <div class="document-item">
+                        <div class="document-icon">📄</div>
+                        <div class="document-info">
+                            <h4 data-i18n="aboutPage.docEstablishment">Kuruluş Belgesi</h4>
+                            <p data-i18n="aboutPage.docEstablishmentDesc">Üniversitemizin resmi kuruluş belgesi</p>
+                        </div>
+                        <a href="#" class="document-download" data-i18n="aboutPage.download">İndir</a>
+                    </div>
+                    <div class="document-item">
+                        <div class="document-icon">📋</div>
+                        <div class="document-info">
+                            <h4 data-i18n="aboutPage.docAccreditation">Akreditasyon Belgesi</h4>
+                            <p data-i18n="aboutPage.docAccreditationDesc">Uluslararası akreditasyon belgeleri</p>
+                        </div>
+                        <a href="#" class="document-download" data-i18n="aboutPage.download">İndir</a>
+                    </div>
+                    <div class="document-item">
+                        <div class="document-icon">📜</div>
+                        <div class="document-info">
+                            <h4 data-i18n="aboutPage.docRegulations">Yönetmelikler</h4>
+                            <p data-i18n="aboutPage.docRegulationsDesc">Üniversite yönetmelik ve tüzükleri</p>
+                        </div>
+                        <a href="#" class="document-download" data-i18n="aboutPage.download">İndir</a>
+                    </div>
+                    <div class="document-item">
+                        <div class="document-icon">📊</div>
+                        <div class="document-info">
+                            <h4 data-i18n="aboutPage.docReports">Yıllık Raporlar</h4>
+                            <p data-i18n="aboutPage.docReportsDesc">Yıllık faaliyet raporları</p>
+                        </div>
+                        <a href="#" class="document-download" data-i18n="aboutPage.download">İndir</a>
+                    </div>
+                    <div class="document-item">
+                        <div class="document-icon">🎓</div>
+                        <div class="document-info">
+                            <h4 data-i18n="aboutPage.docPrograms">Akademik Programlar</h4>
+                            <p data-i18n="aboutPage.docProgramsDesc">Tüm akademik program bilgileri</p>
+                        </div>
+                        <a href="#" class="document-download" data-i18n="aboutPage.download">İndir</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>VISION University</h3>
+                    <p data-i18n="footer.description">Geleceği şekillendiren eğitim anlayışı ile öğrencilerimize en iyi eğitim imkanlarını sunuyoruz.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook">📘</a>
+                        <a href="#" aria-label="Twitter">🐦</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.quickLinks">Hızlı Linkler</h4>
+                    <ul>
+                        <li><a href="index.html#about" data-i18n="nav.about">Hakkımızda</a></li>
+                        <li><a href="index.html#faculties" data-i18n="nav.faculties">Fakülteler</a></li>
+                        <li><a href="index.html#research" data-i18n="nav.research">Araştırma</a></li>
+                        <li><a href="index.html#news" data-i18n="nav.news">Haberler</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.student">Öğrenci</h4>
+                    <ul>
+                        <li><a href="#">VİBİS Portal</a></li>
+                        <li><a href="#" data-i18n="quickAccess.academicCalendar">Akademik Takvim</a></li>
+                        <li><a href="#" data-i18n="quickAccess.erasmus">Erasmus</a></li>
+                        <li><a href="application.html" data-i18n="nav.application">Başvuru</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footer.contact">İletişim</h4>
+                    <ul>
+                        <li>+389 42 222 325</li>
+                        <li>info@vizyon.edu.mk</li>
+                        <li>Gostivar, Kuzey Makedonya</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 International Vision University. <span data-i18n="footer.copyright">Tüm hakları saklıdır.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/languages.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // About page navigation
+        const aboutNavLinks = document.querySelectorAll('.about-nav-link');
+        const aboutSections = document.querySelectorAll('.about-section');
+        
+        aboutNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                
+                if (targetSection) {
+                    aboutNavLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Update active nav link on scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            aboutSections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.pageYOffset >= sectionTop - 300) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            aboutNavLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
